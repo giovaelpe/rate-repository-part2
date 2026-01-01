@@ -6,5 +6,22 @@ export const Theme_Bar = {
     textWeight : "bold",
     padding: 15 ,
     paddingTop : Constants.statusBarHeight
+}
 
+export const Profile_image = {
+    width: 50,
+    height: 50,
+    borderRadius: 5
+}
+
+export const primaryText = {
+    color: "white",
+    backgroundColor: "#0366dd",
+    padding: 4,
+    flexGrow: 0,
+    fontWeight: "bold",
+    alignSelf: "flex-start",
+    borderRadius: 5,
+    marginTop: 4,
+    marginBottom: 7
 }

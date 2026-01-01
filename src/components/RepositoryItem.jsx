@@ -1,23 +1,32 @@
-import { View, StyleSheet, Text } from "react-native";
+import { View, StyleSheet, Text, Image } from "react-native";
+import { primaryText, Profile_image } from "../data/themes";
+import { formatStarsNumber } from "../data/utils";
 
 const styles = StyleSheet.create({
-    item :{
+    item: {
         display: "flex",
-        flexDirection: "column"
+        flexDirection: "column",
+        marginLeft: 20,
+        marginRight: 20,
+        marginBottom: 15
     },
-    itemLine : {
+    firstLineItems : {
         display: "flex",
         flexDirection: "row",
-        flexWrap: "wrap"
+        marginTop: 10,
+        gap: 15,
     },
-    titleLine : {
+    secondLineItems : {
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "space-around"
+    },
+    highLightedText : {
         fontWeight: "bold"
     }
 });
 
-const RepositoryIem = ({repoInformation}) => {
-    const data = [...Object.values(repoInformation)];
-    data.shift();
+const RepositoryIem = ({ repoInformation }) => {
     const titles = [
         "Full name : ",
         "Description : ",
@@ -29,16 +38,32 @@ const RepositoryIem = ({repoInformation}) => {
     ]
     return (
         <View style={styles.item}>
-            {
-                titles.map((i,k) => {
-                    return (
-                        <View style={styles.itemLine} key={k}>
-                            <Text style={styles.titleLine}>{i}</Text>
-                            <Text>{data[k]}</Text>
-                        </View>
-                    )
-                })
-            }
+            <View style={styles.firstLineItems}>
+                <Image style={Profile_image} source={{ uri: repoInformation.ownerAvatarUrl }} />
+                <View style={{flexShrink: 1, flexGrow: 0}}>
+                    <Text style={{fontWeight: "bold"}}>{repoInformation.fullName}</Text>
+                    <Text>{repoInformation.description}</Text>
+                    <Text style={primaryText}>{repoInformation.language}</Text>
+                </View>
+            </View>
+            <View style={styles.secondLineItems}>
+                <View>
+                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.stargazersCount)}</Text>
+                    <Text>Stars</Text>
+                </View>
+                <View>
+                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.forksCount)}</Text>
+                    <Text>Forks</Text>
+                </View>
+                <View>
+                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.reviewCount)}</Text>
+                    <Text>Reviews</Text>
+                </View>
+                <View>
+                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.ratingAverage)}</Text>
+                    <Text>Rating</Text>
+                </View>
+            </View>
         </View>
     )
 }
