@@ -15,9 +15,8 @@ const RepositoryList = () => {
     <FlatList
       data={repositories}
       ItemSeparatorComponent={ItemSeparator}
-      renderItem={({item}) => <RepositoryIem repoInformation={item}
+      renderItem={({item}) => <RepositoryIem repoInformation={item}/>}
       keyExtractor={item => item.id}
-      />}
     />
   );
 };
