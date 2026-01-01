@@ -1,13 +1,8 @@
-import Constants from "expo-constants";
 import { Text, StyleSheet, View } from "react-native";
 import RepositoryList from "./RepositoryList";
+import AppBar from "./AppBar";
 
 const styles = StyleSheet.create({
-    container : {
-        marginTop: Constants.statusBarHeight,
-        flexGrow: 1,
-        flexShrink: 1
-    },
     titleApp : {
         textAlign: "center"
     }
@@ -15,8 +10,8 @@ const styles = StyleSheet.create({
 
 const Main = () => {
     return (
-        <View style={styles.container}>
-            <Text style={styles.titleApp}>Rate repository Application</Text>
+        <View>
+            <AppBar />
             <RepositoryList />
         </View>
     );

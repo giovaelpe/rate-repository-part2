@@ -7,7 +7,8 @@ const styles = StyleSheet.create({
     },
     itemLine : {
         display: "flex",
-        flexDirection: "row"
+        flexDirection: "row",
+        flexWrap: "wrap"
     },
     titleLine : {
         fontWeight: "bold"
