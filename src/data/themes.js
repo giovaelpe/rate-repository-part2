@@ -1,4 +1,15 @@
-import Constants from "expo-constants"
+import Constants from "expo-constants";
+import { StyleSheet, Platform } from "react-native";
+
+export const globalStyles = StyleSheet.create({
+    text : {
+        fontFamily : Platform.select({
+            android: "Roboto",
+            ios: "Arial",
+            default: "System"
+        })
+    }
+})
 
 export const Theme_Bar = {
     backgroundColor : "#24292e",

@@ -1,5 +1,5 @@
 import { View, StyleSheet, Text, Image } from "react-native";
-import { primaryText, Profile_image } from "../data/themes";
+import { globalStyles, primaryText, Profile_image } from "../data/themes";
 import { formatStarsNumber } from "../data/utils";
 
 const styles = StyleSheet.create({
@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         marginLeft: 20,
         marginRight: 20,
-        marginBottom: 15
+        marginBottom: 15,
     },
     firstLineItems : {
         display: "flex",
@@ -41,26 +41,26 @@ const RepositoryIem = ({ repoInformation }) => {
             <View style={styles.firstLineItems}>
                 <Image style={Profile_image} source={{ uri: repoInformation.ownerAvatarUrl }} />
                 <View style={{flexShrink: 1, flexGrow: 0}}>
-                    <Text style={{fontWeight: "bold"}}>{repoInformation.fullName}</Text>
-                    <Text>{repoInformation.description}</Text>
-                    <Text style={primaryText}>{repoInformation.language}</Text>
+                    <Text style={[{fontWeight: "bold"}, globalStyles.text]}>{repoInformation.fullName}</Text>
+                    <Text style={[globalStyles.text]}>{repoInformation.description}</Text>
+                    <Text style={[primaryText, globalStyles.text]}>{repoInformation.language}</Text>
                 </View>
             </View>
             <View style={styles.secondLineItems}>
                 <View>
-                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.stargazersCount)}</Text>
+                    <Text style={[styles.highLightedText, globalStyles.text]}>{formatStarsNumber(repoInformation.stargazersCount)}</Text>
                     <Text>Stars</Text>
                 </View>
                 <View>
-                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.forksCount)}</Text>
+                    <Text style={[styles.highLightedText, globalStyles.text]}>{formatStarsNumber(repoInformation.forksCount)}</Text>
                     <Text>Forks</Text>
                 </View>
                 <View>
-                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.reviewCount)}</Text>
+                    <Text style={[styles.highLightedText, globalStyles.text]}>{formatStarsNumber(repoInformation.reviewCount)}</Text>
                     <Text>Reviews</Text>
                 </View>
                 <View>
-                    <Text style={styles.highLightedText}>{formatStarsNumber(repoInformation.ratingAverage)}</Text>
+                    <Text style={[styles.highLightedText, globalStyles.text]}>{formatStarsNumber(repoInformation.ratingAverage)}</Text>
                     <Text>Rating</Text>
                 </View>
             </View>

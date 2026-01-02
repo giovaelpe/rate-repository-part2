@@ -1,6 +1,6 @@
 import { View, StyleSheet, Text, ScrollView } from "react-native";
 import { Link } from "react-router-native";
-import { Theme_Bar } from "../data/themes";
+import { globalStyles, Theme_Bar } from "../data/themes";
 
 const styles = StyleSheet.create({
     container: {
@@ -22,10 +22,10 @@ const AppBar = () => {
         <View style={styles.container}>
             <ScrollView horizontal>
                 <Link to="/">
-                    <Text style={styles.tabText}>Repositories</Text>
+                    <Text style={[styles.tabText, globalStyles.text]}>Repositories</Text>
                 </Link>
                 <Link to="/signin" >
-                    <Text style={styles.tabText}>Sign in</Text>
+                    <Text style={[styles.tabText, globalStyles.text]}>Sign in</Text>
                 </Link>
             </ScrollView>
         </View>
