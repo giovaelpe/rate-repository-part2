@@ -13,12 +13,21 @@ const styles = StyleSheet.create({
 })
 
 const SignIn = () => {
+    const formik = useFormik({
+        initialValues : {
+            user: "",
+            password: ""
+        },
+        onSubmit : values => {
+            console.log(`User is: ${values.user} and Password is ${values.password}`)
+        }
+    })
     return (
         <View>
             <Text style={styles.title} >Sign in</Text>
-            <TextInput placeholder="Username" style={styles.input} id="user" />
-            <TextInput secureEntry={true} placeholder="Password" id="password" style={styles.input} />
-            <Button title="Submit"  />
+            <TextInput placeholder="Username" style={styles.input}  value={formik.values.user} onChangeText={formik.handleChange("user")} />
+            <TextInput secureTextEntry={true} placeholder="Password" style={styles.input} value={formik.values.password} onChangeText={formik.handleChange("password")} />
+            <Button title="Submit" onPress={formik.handleSubmit} />
         </View>
     )
 }
