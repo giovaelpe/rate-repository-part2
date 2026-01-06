@@ -4,27 +4,25 @@ import useAuthStorage from "./useAuthStorage.js";
 import { useApolloClient } from "@apollo/client/react";
 
 export const useSignIn = () => {
-    const [mutate, result] = useMutation(LOGIN);
+    const [mutate, result] = useMutation(LOGIN, {
+        onCompleted: async () => {
+            await authStorage.setAccessToken(result.data.authenticate.accessToken);
+            await apolloClient.resetStore();
+        }
+    });
     const authStorage = useAuthStorage();
     const apolloClient = useApolloClient();
 
     const signIn = async ({ username, password }) => {
-        try {
-            const response = await mutate({
-                variables: {
-                    credentials: {
-                        username,
-                        password
-                    }
+        const response = await mutate({
+            variables: {
+                credentials: {
+                    username,
+                    password
                 }
-            });
-            await authStorage.setAccessToken(result.data.authenticate.accessToken);
-            apolloClient.resetStore();
+            }
+        });
 
-        } catch (e) {
-            console.log(JSON.stringify(e, null, 2));
-            throw e
-        }
     }
 
     return [signIn, result]

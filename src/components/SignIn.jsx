@@ -5,6 +5,7 @@ import { globalStyles } from "../data/themes";
 import { useSignIn } from "../hooks/useSignIn";
 import { useState } from "react";
 import { useNavigate } from "react-router-native";
+import { useApolloClient } from "@apollo/client/react";
 
 const styles = StyleSheet.create({
     input: {
@@ -36,15 +37,14 @@ const SignIn = () => {
             password: ""
         },
         validationSchema,
-        onSubmit: async values => {
+        onSubmit: async ({user, password}) => {
             try {
-                await signIn({ username: values.user, password: values.password });
-                console.log(result.data.authenticate.accessToken);
+                await signIn({ username: user, password });
                 setError({
                     status: false,
                     message: ""
                 });
-                navigate("/");
+                navigate("/")
             } catch (e) {
                 setError({
                     status: true,

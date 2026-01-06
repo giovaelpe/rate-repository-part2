@@ -21,10 +21,12 @@ const createApolloClient = (authStorage) => {
         }
     })
 
+    const httpLink = new HttpLink({
+        uri: Constants.expoConfig.extra.APOLLO_URI
+    })
+
     return new ApolloClient({
-        link: new HttpLink({
-            uri: Constants.expoConfig.extra.APOLLO_URI
-        }),
+        link: authLink.concat(httpLink),
         cache: new InMemoryCache(),
     });
 }
