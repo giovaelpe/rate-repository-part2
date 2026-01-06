@@ -4,6 +4,7 @@ import * as yup from "yup";
 import { globalStyles } from "../data/themes";
 import { useSignIn } from "../hooks/useSignIn";
 import { useState } from "react";
+import { useNavigate } from "react-router-native";
 
 const styles = StyleSheet.create({
     input: {
@@ -28,6 +29,7 @@ const validationSchema = yup.object().shape({
 const SignIn = () => {
     const [signIn, result] = useSignIn();
     const[error, setError] = useState({status: false, message : ""});
+    const navigate = useNavigate();
     const formik = useFormik({
         initialValues: {
             user: "",
@@ -41,7 +43,8 @@ const SignIn = () => {
                 setError({
                     status: false,
                     message: ""
-                })
+                });
+                navigate("/");
             } catch (e) {
                 setError({
                     status: true,

@@ -4,6 +4,7 @@ import AppBar from "./AppBar";
 import { Routes, Route, Navigate } from "react-router-native";
 import SignIn from "./SignIn";
 
+
 const styles = StyleSheet.create({
     titleApp: {
         textAlign: "center"
